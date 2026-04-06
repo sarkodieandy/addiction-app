@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('exams', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('term');
+            $table->unsignedSmallInteger('year');
+            $table->foreignId('class_id')->constrained('classes')->cascadeOnDelete();
+            $table->date('starts_at')->nullable();
+            $table->date('ends_at')->nullable();
+            $table->timestamp('published_at')->nullable();
+            $table->timestamps();
+            $table->index(['class_id', 'year', 'term']);
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('exams');
+    }
+};

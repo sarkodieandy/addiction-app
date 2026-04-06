@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --sms-blue-700: #1d4ed8;
+        --sms-blue-600: #2563eb;
+        --sms-blue-500: #3b82f6;
+        --sms-blue-50: #eff6ff;
+        --sms-white: #ffffff;
+        --sms-gray-100: #f3f4f6;
+        --sms-gray-200: #e5e7eb;
+        --sms-gray-600: #4b5563;
+    }
+
+    body {
+        background-color: var(--sms-gray-100);
+        color: #0f172a;
+    }
+
+    a,
+    button {
+        transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+    }
+}
+
+@layer components {
+    .sms-page-enter {
+        animation: sms-page-fade 420ms ease-out both;
+    }
+
+    .sms-slide-down {
+        animation: sms-slide-down 460ms ease-out both;
+    }
+
+    .sms-slide-in-left {
+        animation: sms-slide-left 520ms ease-out both;
+    }
+
+    .sms-reveal {
+        opacity: 0;
+        transform: translateY(14px) scale(0.995);
+        transition: opacity 520ms ease, transform 520ms ease;
+    }
+
+    .sms-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    .sms-surface {
+        transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+    }
+
+    .sms-surface:hover {
+        transform: translateY(-1px);
+        border-color: #cbd5e1;
+        box-shadow: 0 16px 34px rgba(15, 23, 42, 0.1);
+    }
+
+    .sms-slideshow {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    .sms-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: scale(1.04);
+        transition: opacity 620ms ease, transform 900ms ease;
+    }
+
+    .sms-slide.is-active {
+        opacity: 1;
+        transform: scale(1);
+        z-index: 2;
+    }
+
+    .sms-slide-dot {
+        height: 8px;
+        width: 8px;
+        border-radius: 9999px;
+        border: 1px solid #bfdbfe;
+        background-color: #dbeafe;
+    }
+
+    .sms-slide-dot.is-active {
+        width: 26px;
+        background-color: #2563eb;
+        border-color: #2563eb;
+    }
+
+    .sms-command-palette {
+        animation: sms-fade-in 180ms ease-out both;
+    }
+
+    .sms-widget {
+        cursor: grab;
+    }
+
+    .sms-widget:active {
+        cursor: grabbing;
+    }
+
+    .sms-widget-dragging {
+        opacity: 0.5;
+    }
+}
+
+@keyframes sms-page-fade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sms-slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sms-slide-left {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes sms-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sms-page-enter,
+    .sms-slide-down,
+    .sms-slide-in-left {
+        animation: none;
+    }
+
+    .sms-reveal,
+    .sms-reveal.is-visible,
+    .sms-surface,
+    .sms-slide {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .sms-command-palette {
+        animation: none;
+    }
+}

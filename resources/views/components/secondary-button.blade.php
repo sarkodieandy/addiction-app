@@ -1,0 +1,3 @@
+<button {{ $attributes->merge(['type' => 'button', 'class' => 'inline-flex items-center justify-center gap-2 rounded-xl border border-[#D0D9E6] bg-white px-4 py-2.5 text-sm font-semibold text-[#1E293B] shadow-[0_4px_14px_rgba(15,23,42,0.08)] transition hover:border-[#93C5FD] hover:bg-[#F8FAFC] hover:shadow-[0_8px_18px_rgba(37,99,235,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93C5FD] focus-visible:ring-offset-2 focus-visible:ring-offset-white active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none']) }}>
+    {{ $slot }}
+</button>
